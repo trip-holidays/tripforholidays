@@ -1,40 +1,35 @@
-name = "tfh-api"
+# Must match your existing Worker's name so `wrangler deploy` UPDATES it
+# (instead of creating a second worker).
+name = "tripforholidays"
 main = "src/index.js"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 
-# ---- Public (non-secret) vars. Secrets are set with `wrangler secret put`. ----
+# ---- PRODUCTION vars (source of truth for Git + Workers Builds deploys) ----
+# SECRETS are NOT here — keep them in the dashboard; they're preserved on deploy
+# (GOOGLE_SERVICE_ACCOUNT_JSON, JWT_SECRET, S3_ACCESS_KEY, S3_SECRET_KEY,
+#  ADMIN_USERNAME, ADMIN_PASSWORD).
+# For LOCAL `wrangler dev`, DEV_MODE is overridden to "true" via .dev.vars.
 [vars]
-# DEV_MODE=true uses an in-memory data store instead of Google Sheets,
-# so you can run and test the whole API locally with no Google credentials.
-DEV_MODE = "true"
-AUTH_MODE = "jwt"                       # "jwt" (local/simple) or "access" (Cloudflare Access)
-WEB_ORIGIN = "http://localhost:3000"
-ADMIN_ORIGIN = "http://localhost:3002"
+DEV_MODE = "false"
+AUTH_MODE = "jwt"
 CACHE_TTL_SECONDS = "300"
 
-# Non-secret S3 config (endpoint/bucket/public URL are not secret; keys ARE).
-S3_ENDPOINT = ""
-S3_BUCKET = ""
-S3_REGION = "auto"
-S3_PUBLIC_BASE_URL = ""
+# CORS — must EXACTLY match the origins your two Pages sites are served from.
+# While testing on *.pages.dev, put those URLs here; switch to your custom
+# domains once they're attached.
+WEB_ORIGIN = "https://tripforholidays.com"
+ADMIN_ORIGIN = "https://admin.tripforholidays.com"
 
-# Cloudflare Access config (only used when AUTH_MODE = "access")
-ACCESS_TEAM_DOMAIN = ""
-ACCESS_AUD = ""
+# Google — paste your FULL sheet id (copy it from the dashboard variable).
+GOOGLE_SHEET_ID = "1We5Bwnn26plvpBOOmUlJhmm0jUBdm3MK3OTP7FFSVa0"
 
-# ---- KV cache binding. Create with:
-#   wrangler kv namespace create CONTENT_CACHE
-# then paste the id below. In dev, wrangler uses a local KV automatically.
+# Backblaze B2 (S3-compatible)
+S3_ENDPOINT = "https://s3.eu-central-003.backblazeb2.com"
+S3_BUCKET = "tripforholidays"
+S3_REGION = "eu-central-003"
+S3_PUBLIC_BASE_URL = "https://s3.eu-central-003.backblazeb2.com/tripforholidays"
+
 [[kv_namespaces]]
 binding = "CONTENT_CACHE"
-id = "REPLACE_WITH_KV_ID"
-
-# Secrets to set before deploy (do NOT commit these):
-#   wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON
-#   wrangler secret put GOOGLE_SHEET_ID
-#   wrangler secret put S3_ACCESS_KEY
-#   wrangler secret put S3_SECRET_KEY
-#   wrangler secret put JWT_SECRET          # AUTH_MODE=jwt
-#   wrangler secret put ADMIN_USERNAME      # AUTH_MODE=jwt
-#   wrangler secret put ADMIN_PASSWORD      # AUTH_MODE=jwt
+id = "8ca2b18c51d5437d92e6a0cd0d607017"
