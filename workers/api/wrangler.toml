@@ -20,7 +20,7 @@ CACHE_TTL_SECONDS = "300"
 # domains once they're attached.
 # Comma-separated list of allowed browser origins (add your custom domain later).
 WEB_ORIGIN = "https://tfh-web.pages.dev,https://tripforholidays.com"
-ADMIN_ORIGIN = "https://admin.tripforholidays.com"
+ADMIN_ORIGIN = "https://tfh-admin.pages.dev,https://admin.tripforholidays.com"
 
 # Google — paste your FULL sheet id (copy it from the dashboard variable).
 GOOGLE_SHEET_ID = "1We5Bwnn26plvpBOOmUlJhmm0jUBdm3MK3OTP7FFSVa0"
