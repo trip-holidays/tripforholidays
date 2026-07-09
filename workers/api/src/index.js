@@ -56,6 +56,8 @@ const jsonError = (c, err) => {
    ======================================================================= */
 
 app.get('/api/health', (c) => c.json({ status: 'ok', mode: c.env.DEV_MODE === 'true' ? 'dev' : 'live' }))
+// Root: identify this as the API (so a misrouted hit is obvious, not a blank 404).
+app.get('/', (c) => c.json({ service: 'tripforholidays-api', docs: '/api/health' }))
 
 // Packages list with filtering (?country=&state=&featured=&search=)
 app.get('/api/packages', async (c) => {
