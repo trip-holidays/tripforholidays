@@ -11,9 +11,13 @@ import { CONTENT_PAGES } from './schema.js'
 const app = new Hono()
 
 /* ------------------------- CORS ------------------------- */
+// WEB_ORIGIN / ADMIN_ORIGIN may each be a comma-separated list of allowed origins.
 app.use('*', (c, next) =>
   cors({
-    origin: [c.env.WEB_ORIGIN, c.env.ADMIN_ORIGIN].filter(Boolean),
+    origin: [c.env.WEB_ORIGIN, c.env.ADMIN_ORIGIN]
+      .filter(Boolean)
+      .flatMap((o) => o.split(',').map((s) => s.trim()))
+      .filter(Boolean),
     allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowHeaders: ['Content-Type', 'Authorization', 'Cf-Access-Jwt-Assertion'],
   })(c, next),

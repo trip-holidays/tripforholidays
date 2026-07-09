@@ -18,7 +18,8 @@ CACHE_TTL_SECONDS = "300"
 # CORS — must EXACTLY match the origins your two Pages sites are served from.
 # While testing on *.pages.dev, put those URLs here; switch to your custom
 # domains once they're attached.
-WEB_ORIGIN = "https://tripforholidays.com"
+# Comma-separated list of allowed browser origins (add your custom domain later).
+WEB_ORIGIN = "https://tfh-web.pages.dev,https://tripforholidays.com"
 ADMIN_ORIGIN = "https://admin.tripforholidays.com"
 
 # Google — paste your FULL sheet id (copy it from the dashboard variable).
