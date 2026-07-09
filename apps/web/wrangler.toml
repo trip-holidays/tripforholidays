@@ -1,0 +1,9 @@
+# Serves the built Vite app (apps/web/dist) as a static SPA via Workers Static Assets.
+# The build command produces ./dist; wrangler deploy uploads it as static files.
+name = "tfh-web"
+compatibility_date = "2024-09-23"
+
+[assets]
+directory = "./dist"
+# Serve index.html for client-side routes (/packages/goa etc.) instead of 404.
+not_found_handling = "single-page-application"
