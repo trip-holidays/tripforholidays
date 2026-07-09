@@ -1,0 +1,30 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+
+# Django media & static
+media/
+staticfiles/
+
+# Node (all apps + worker + scripts)
+node_modules/
+dist/
+frontend/node_modules/
+frontend/dist/
+apps/*/node_modules/
+apps/*/dist/
+workers/*/node_modules/
+scripts/node_modules/
+scripts/export.json
+
+# Cloudflare / secrets
+.dev.vars
+.wrangler/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
